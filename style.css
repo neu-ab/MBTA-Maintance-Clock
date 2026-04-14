@@ -85,7 +85,9 @@ body{background:var(--bg);color:var(--text-primary);font-family:Inter, ui-sans-s
 #recent-activity .recent-activity-item .text-xs{color:var(--text-muted)}
 .tab-button{transition:all .12s ease}
 .tab-button[aria-pressed="true"]{box-shadow:0 4px 14px rgba(79,142,247,0.06)}
-.top-issue{display:flex;justify-content:space-between;align-items:center;padding:.5rem;border-radius:6px;background:rgba(255,255,255,0.02)}
+.top-issue{display:flex;justify-content:space-between;align-items:center;padding:.5rem;border-radius:6px;background:rgba(255,255,255,0.02);gap:0.75rem}
+.top-issue > div:first-child{min-width:0}
+.top-issue > div:last-child{flex-shrink:0}
 
 /* ensure leaflet map is rounded */
 .leaflet-container{border-radius:8px}

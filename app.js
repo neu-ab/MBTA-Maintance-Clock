@@ -11,6 +11,7 @@ let sortMode = 'days_desc';
 let chart = null;
 let map = null;
 let markersLayer = null;
+let modalMap = null;
 
 function daysSince(dateStr){
   const d = new Date(dateStr);
@@ -67,7 +68,7 @@ function addMarkerForItem(item){
       <strong>${item.name}</strong>
       <div style="font-size:12px;color:#9aa1b8">${item.type} • ${item.station}</div>
       <div style="margin-top:6px">${daysSince(item.last_action_date)} days • ${formatNumber(item.daily_riders_affected)} riders</div>
-      <div style="margin-top:8px"><a href="#" class="view-details" data-id="${item.id}">View details →</a></div>
+      <div style="margin-top:8px"><a href="#" class="view-details" data-id="${item.id}">View Details →</a></div>
     </div>`;
   marker.bindPopup(popupHtml);
   marker.addTo(markersLayer);
@@ -168,13 +169,6 @@ function init(){
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('overlay').addEventListener('click', closeModal);
 
-  // Quick Actions (Dashboard)
-  const fitBtn = document.getElementById('fit-map');
-  if(fitBtn) fitBtn.addEventListener('click', ()=>{ fitMapToAllMarkers(); });
-  const focusBtn = document.getElementById('focus-critical');
-  if(focusBtn) focusBtn.addEventListener('click', ()=>{ focusCriticalHigh(); });
-  const exportBtn = document.getElementById('export-csv');
-  if(exportBtn) exportBtn.addEventListener('click', exportCSV);
 
     // Data tab export buttons
     const dataCsvBtn = document.getElementById('data-export-csv');
@@ -192,7 +186,12 @@ function init(){
       fields.forEach(f=>{
         const td = document.createElement('td');
         td.style.padding = '8px 6px';
-        td.textContent = item[f] === undefined || item[f] === null ? '' : String(item[f]);
+        let val = item[f];
+        if(val === undefined || val === null) val = '';
+        else if(f === 'daily_riders_affected') val = formatNumber(val);
+        else if(f === 'risk_level') val = String(val).charAt(0).toUpperCase() + String(val).slice(1);
+        else val = String(val);
+        td.textContent = val;
         tr.appendChild(td);
       });
       tbody.appendChild(tr);
@@ -347,7 +346,7 @@ function renderRecentActivity(){
   events.sort((a,b)=> new Date(b.date) - new Date(a.date));
   const recent = events.slice(0, 100);
   container.innerHTML = '';
-  if(recent.length === 0){ container.textContent = 'No recent MBTA activity recorded.'; return; }
+  if(recent.length === 0){ container.textContent = 'No recent MBTA activity recorded'; return; }
   recent.forEach(ev=>{
     const row = document.createElement('div');
     row.className = 'recent-activity-item';
@@ -359,7 +358,7 @@ function renderRecentActivity(){
       <div class="text-xs text-[#8891a8] text-right">
         <div>${new Date(ev.date).toLocaleDateString()}</div>
         <div style="margin-top:6px">${ev.closed ? '<span style="color:#22c55e">closed</span>' : '<span style="color:#f97316">open</span>'}</div>
-        <div style="margin-top:6px"><button class="px-2 py-1 text-xs bg-transparent view-btn" data-id="${ev.componentId}">View</button></div>
+        <div style="margin-top:6px"><button class="px-2 py-1 text-xs bg-transparent view-btn" data-id="${ev.componentId}">Details</button></div>
       </div>
     `;
     container.appendChild(row);
@@ -479,6 +478,34 @@ function createCard(item){
   return card;
 }
 
+function renderModalMap(item){
+  const wrap = document.getElementById('modal-map-wrap');
+  const none = document.getElementById('modal-map-none');
+  const container = document.getElementById('modal-map');
+  if(!wrap || !container) return;
+
+  if(!item.lat || !item.lon){
+    wrap.classList.add('hidden');
+    if(none) none.classList.remove('hidden');
+    if(modalMap){ modalMap.remove(); modalMap = null; }
+    return;
+  }
+  wrap.classList.remove('hidden');
+  if(none) none.classList.add('hidden');
+
+  if(modalMap){ modalMap.remove(); modalMap = null; }
+  modalMap = L.map(container, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false }).setView([item.lat, item.lon], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(modalMap);
+  L.circleMarker([item.lat, item.lon], {
+    radius: 8,
+    color: LINE_COLORS[item.line] || '#888',
+    fillColor: RISK_COLORS[item.risk_level] || '#999',
+    fillOpacity: 0.9,
+    weight: 2
+  }).addTo(modalMap);
+  setTimeout(()=> modalMap.invalidateSize(), 100);
+}
+
 // Modal behavior
 let prevFocus = null;
 function openModal(id){
@@ -494,6 +521,7 @@ function openModal(id){
   const age = new Date().getFullYear() - (item.install_year||new Date().getFullYear());
   document.getElementById('modal-age').textContent = `Installed: ${item.install_year} • Age: ~${age} yrs`;
 
+  renderModalMap(item);
   renderTimeline(item.work_orders || []);
   renderImpact(item);
   trapFocus();
@@ -502,6 +530,7 @@ function openModal(id){
 function closeModal(){
   const modalRoot = document.getElementById('modal');
   modalRoot.classList.add('hidden');
+  if(modalMap){ modalMap.remove(); modalMap = null; }
   releaseFocus();
   if(prevFocus && prevFocus.focus) prevFocus.focus();
 }
@@ -510,7 +539,7 @@ function renderTimeline(workOrders){
   const container = document.getElementById('timeline');
   container.innerHTML = '';
   if(!workOrders || workOrders.length===0){
-    container.innerHTML = '<div class="p-3 small-muted">No work orders recorded.</div>';
+    container.innerHTML = '<div class="p-3 small-muted">No work orders recorded</div>';
     return;
   }
   // sort oldest first

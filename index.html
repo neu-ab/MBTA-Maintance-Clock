@@ -42,8 +42,7 @@
       <ul class="flex items-center gap-2">
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="dashboard" aria-pressed="true">Dashboard</button></li>
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="issues">All Issues</button></li>
-        <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="activity">Recent Activity</button></li>
-        <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="reports">Reports</button></li>
+        <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="activity">Recent MBTA Activity</button></li>
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="data">Data</button></li>
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="about">About</button></li>
       </ul>
@@ -67,7 +66,7 @@
         </article>
         <article class="card p-4 flex flex-col">
           <div class="kpi-num" id="kpi-longest">—</div>
-          <div class="kpi-label">Longest Open Flag</div>
+          <div class="kpi-label">Longest Open Issue</div>
         </article>
       </section>
 
@@ -87,7 +86,7 @@
           <div class="card p-4">
             <h4 class="font-semibold mb-2">Top Current Issues</h4>
             <div class="text-xs text-[#8891a8] mb-2">Ranked by a simple score combining risk level, days since last action, and riders affected.</div>
-            <div id="top-issues" class="space-y-3 h-full"></div>
+            <div id="top-issues" class="space-y-3"></div>
           </div>
         </aside>
       </div>
@@ -107,7 +106,7 @@
 
         <div class="flex items-center gap-3">
           <select id="risk-filter" class="bg-[#1a1d27] p-2 rounded text-sm">
-            <option value="All">All risks</option>
+            <option value="All">All Risks</option>
             <option value="critical">Critical</option>
             <option value="high">High</option>
             <option value="medium">Medium</option>
@@ -115,9 +114,9 @@
           </select>
 
           <select id="sort-select" class="bg-[#1a1d27] p-2 rounded text-sm">
-            <option value="days_desc">Days Since Last Action (desc)</option>
-            <option value="riders_desc">Daily Riders (desc)</option>
-            <option value="install_asc">Install Year (oldest)</option>
+            <option value="days_desc">Most Overdue First</option>
+            <option value="riders_desc">Most Riders First</option>
+            <option value="install_asc">Oldest Equipment First</option>
           </select>
 
           <div class="text-sm text-[#8891a8]" id="showing-count">Showing 0 of 0 components</div>
@@ -133,18 +132,11 @@
     <!-- TAB: Recent Activity -->
     <section id="tab-activity" class="tab-content hidden">
       <div class="card p-4">
-        <h3 class="text-lg font-semibold mb-2">Recent Activity</h3>
+        <h3 class="text-lg font-semibold mb-2">Recent MBTA Activity</h3>
         <div id="recent-activity" class="text-sm text-[#8891a8]"></div>
       </div>
     </section>
 
-    <!-- TAB: Reports (placeholder) -->
-    <section id="tab-reports" class="tab-content hidden">
-      <div class="card p-4">
-        <h3 class="text-lg font-semibold mb-2">Reports</h3>
-        <p class="text-sm text-[#8891a8]">Placeholder reports view — metrics, exports, and scheduled snapshots.</p>
-      </div>
-    </section>
 
     <!-- TAB: Data -->
     <section id="tab-data" class="tab-content hidden">
@@ -173,11 +165,10 @@
     <section id="tab-about" class="tab-content hidden">
       <div class="card p-4">
         <h3 class="text-lg font-semibold mb-2">About</h3>
-        <p class="text-sm text-[#8891a8]">Demo — simulated data for design critique and press kit.</p>
+        <p class="text-sm text-[#8891a8] mb-3">The Maintenance Clock tracks aging MBTA infrastructure components, flagging overdue maintenance and measuring how many daily riders are affected. It is designed to make deferred maintenance visible and accountable.</p>
+        <p class="text-sm text-[#8891a8]">This is a demo using simulated data for design critique purposes.</p>
       </div>
     </section>
-
-    <!-- (removed duplicate KPI/controls/list/chart from earlier iteration) -->
 
   </main>
 
@@ -201,6 +192,14 @@
           <div class="text-sm text-[#8891a8] mb-1">Status</div>
           <div id="modal-status" class="text-sm"></div>
           <div class="text-xs text-[#8891a8] mt-2" id="modal-age"></div>
+        </div>
+
+        <div class="mb-4">
+          <h4 class="font-semibold mb-2">Location</h4>
+          <div id="modal-map-wrap" class="card p-0 overflow-hidden" style="border-radius:8px">
+            <div id="modal-map" style="height:180px;border-radius:8px"></div>
+          </div>
+          <div id="modal-map-none" class="text-sm text-[#8891a8] hidden">Location data unavailable</div>
         </div>
 
         <div class="mb-4">
