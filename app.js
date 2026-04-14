@@ -91,35 +91,6 @@ function addMapMarkers(){
   }
 }
 
-async function geocodeStation(query){
-  try{
-    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`;
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    const j = await res.json();
-    if(Array.isArray(j) && j[0]) return { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon) };
-  }catch(e){ console.warn('geocode failed', e); }
-  return null;
-}
-
-function geocodeMissingCoordinates(){
-  const missing = rawData.filter(d=>!(d.lat && d.lon));
-  const delay = 400; // stagger requests
-  missing.forEach((item, idx) => {
-    setTimeout(async ()=>{
-      const q = `${item.station} MBTA station Boston MA`;
-      const res = await geocodeStation(q);
-      if(res){ item.lat = res.lat; item.lon = res.lon; addMarkerForItem(item); }
-      // after last, refit
-      if(idx === missing.length - 1){
-        const layers = markersLayer.getLayers();
-        if(layers.length > 0){
-          const group = L.featureGroup(layers);
-          map.fitBounds(group.getBounds().pad(0.15));
-        }
-      }
-    }, idx * delay);
-  });
-}
 
 function init(){
   initMap();
@@ -312,7 +283,6 @@ function renderTopIssues(){
 function renderDashboard(){
   renderTopIssues();
   addMapMarkers();
-  geocodeMissingCoordinates();
 }
 
 function renderRecentActivity(){
