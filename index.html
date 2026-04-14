@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Maintenance Clock</title>
+  <title>TrackWatch</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css">
@@ -11,34 +11,28 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body class="antialiased text-[#e8eaf0]">
-  <header class="px-6 py-3 bg-[#0f1117] border-b border-[rgba(255,255,255,0.04)]">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
+  <header class="bg-[#0f1117] border-b border-[rgba(255,255,255,0.04)]">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
       <div class="flex items-center gap-4">
-        <div class="site-logo" aria-hidden="true" title="Maintenance Clock logo">
-          <!-- simple generated SVG: clock with accent -->
+        <div class="site-logo" aria-hidden="true" title="TrackWatch logo">
           <svg width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="#4f8ef7" stroke-width="1.25" fill="rgba(79,142,247,0.03)" />
-            <path d="M12 8v4l3 1" stroke="#4f8ef7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-            <g stroke="#4f8ef7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-              <path d="M4 12h1" />
-              <path d="M19 12h1" />
-              <path d="M12 4v1" />
-              <path d="M12 19v1" />
-            </g>
+            <line x1="4" y1="8" x2="20" y2="8" stroke="#4f8ef7" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="4" y1="16" x2="20" y2="16" stroke="#4f8ef7" stroke-width="1.2" stroke-linecap="round" />
+            <line x1="7" y1="7" x2="7" y2="17" stroke="#4f8ef7" stroke-width="0.9" stroke-linecap="round" opacity="0.5" />
+            <line x1="11" y1="7" x2="11" y2="17" stroke="#4f8ef7" stroke-width="0.9" stroke-linecap="round" opacity="0.5" />
+            <line x1="15" y1="7" x2="15" y2="17" stroke="#4f8ef7" stroke-width="0.9" stroke-linecap="round" opacity="0.5" />
+            <circle cx="18" cy="5" r="2.5" stroke="#4f8ef7" stroke-width="1.1" fill="rgba(79,142,247,0.12)" />
+            <circle cx="18" cy="5" r="0.9" fill="#4f8ef7" />
           </svg>
         </div>
         <div>
-          <h1 class="text-2xl font-extrabold">The Maintenance Clock</h1>
-          <p class="text-sm text-[#8891a8]">MBTA Infrastructure Accountability Tracker</p>
+          <h1 class="text-2xl font-extrabold">TrackWatch</h1>
+          <p class="text-sm text-[#8891a8]">MBTA Infrastructure Tracker</p>
         </div>
       </div>
-      <div class="text-sm text-[#8891a8] hidden md:block">v0.1 Demo</div>
+      <div class="text-sm text-[#8891a8] hidden md:block">Demo</div>
     </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto p-6">
-    <!-- Primary navigation -->
-    <nav class="mb-6 main-nav" aria-label="Primary navigation">
+    <nav class="max-w-6xl mx-auto px-6 pb-2 main-nav" aria-label="Primary navigation">
       <ul class="flex items-center gap-2">
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="dashboard" aria-pressed="true">Dashboard</button></li>
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="issues">All Issues</button></li>
@@ -47,25 +41,26 @@
         <li><button class="tab-button px-3 py-2 rounded-md text-sm" data-tab="about">About</button></li>
       </ul>
     </nav>
+  </header>
 
-    <!-- TAB: Dashboard -->
+  <main class="max-w-6xl mx-auto p-6">
+
     <section id="tab-dashboard" class="tab-content">
-      <!-- KPI Bar -->
-      <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
         <article class="card p-4 flex flex-col">
-          <div class="kpi-num" id="kpi-total">—</div>
+          <div class="kpi-num" id="kpi-total">&mdash;</div>
           <div class="kpi-label">Components Tracked</div>
         </article>
         <article class="card p-4 flex flex-col">
-          <div class="kpi-num" id="kpi-critical">—</div>
+          <div class="kpi-num" id="kpi-critical">&mdash;</div>
           <div class="kpi-label">Critical / High Risk</div>
         </article>
         <article class="card p-4 flex flex-col">
-          <div class="kpi-num" id="kpi-riders">—</div>
-          <div class="kpi-label">Riders at Risk Daily</div>
+          <div class="kpi-num" id="kpi-riders">&mdash;</div>
+          <div class="kpi-label">Daily Riders at Risk</div>
         </article>
         <article class="card p-4 flex flex-col">
-          <div class="kpi-num" id="kpi-longest">—</div>
+          <div class="kpi-num" id="kpi-longest">&mdash;</div>
           <div class="kpi-label">Longest Open Issue</div>
         </article>
       </section>
@@ -73,28 +68,24 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 dashboard-grid">
         <div class="lg:col-span-2 dashboard-left">
           <div class="card p-4">
-            <h3 class="text-lg font-semibold mb-2">Map of Current Issues</h3>
-            <div id="map" style="border-radius:8px;"></div>
+            <h3 class="text-lg font-semibold mb-2">Issue Map</h3>
+            <div id="map"></div>
           </div>
-
-          <div class="mt-4 card p-4">
+          <div class="card p-4">
             <h3 class="text-lg font-semibold mb-2">Risk Distribution</h3>
             <canvas id="riskChart" height="120"></canvas>
           </div>
         </div>
         <aside class="dashboard-sidebar space-y-4">
           <div class="card p-4">
-            <h4 class="font-semibold mb-2">Top Current Issues</h4>
-            <div class="text-xs text-[#8891a8] mb-2">Ranked by a simple score combining risk level, days since last action, and riders affected.</div>
+            <h4 class="font-semibold mb-2">Priority Issues</h4>
             <div id="top-issues" class="space-y-3"></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- TAB: All Issues (list + filters) -->
     <section id="tab-issues" class="tab-content hidden">
-      <!-- Controls -->
       <section class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-center gap-3 flex-wrap" id="line-filters">
           <button class="px-3 py-1 rounded-full text-sm button" data-line="All" id="filter-line-all">All</button>
@@ -103,7 +94,6 @@
           <button class="px-3 py-1 rounded-full text-sm button" data-line="Green" style="background:#00843D;color:white">Green</button>
           <button class="px-3 py-1 rounded-full text-sm button" data-line="Blue" style="background:#003DA5;color:white">Blue</button>
         </div>
-
         <div class="flex items-center gap-3">
           <select id="risk-filter" class="bg-[#1a1d27] p-2 rounded text-sm">
             <option value="All">All Risks</option>
@@ -112,24 +102,17 @@
             <option value="medium">Medium</option>
             <option value="low">Low</option>
           </select>
-
           <select id="sort-select" class="bg-[#1a1d27] p-2 rounded text-sm">
             <option value="days_desc">Most Overdue First</option>
             <option value="riders_desc">Most Riders First</option>
             <option value="install_asc">Oldest Equipment First</option>
           </select>
-
           <div class="text-sm text-[#8891a8]" id="showing-count">Showing 0 of 0 components</div>
         </div>
       </section>
-
-      <!-- Component list -->
-      <section id="components-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Cards injected here -->
-      </section>
+      <section id="components-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
     </section>
 
-    <!-- TAB: Recent Activity -->
     <section id="tab-activity" class="tab-content hidden">
       <div class="card p-4">
         <h3 class="text-lg font-semibold mb-2">Recent MBTA Activity</h3>
@@ -137,12 +120,10 @@
       </div>
     </section>
 
-
-    <!-- TAB: Data -->
     <section id="tab-data" class="tab-content hidden">
       <div class="card p-4">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-semibold">Data</h3>
+          <h3 class="text-lg font-semibold">Component Data</h3>
           <div class="flex gap-2">
             <button id="data-export-csv" class="px-3 py-2 bg-[#11131b] rounded text-sm">Export CSV</button>
             <button id="data-export-json" class="px-3 py-2 bg-[#11131b] rounded text-sm">Export JSON</button>
@@ -161,18 +142,16 @@
       </div>
     </section>
 
-    <!-- TAB: About (placeholder) -->
     <section id="tab-about" class="tab-content hidden">
       <div class="card p-4">
         <h3 class="text-lg font-semibold mb-2">About</h3>
-        <p class="text-sm text-[#8891a8] mb-3">The Maintenance Clock tracks aging MBTA infrastructure components, flagging overdue maintenance and measuring how many daily riders are affected. It is designed to make deferred maintenance visible and accountable.</p>
-        <p class="text-sm text-[#8891a8]">This is a demo using simulated data for design critique purposes.</p>
+        <p class="text-sm text-[#8891a8] mb-3">TrackWatch monitors aging MBTA infrastructure components, flagging overdue maintenance and measuring how many daily riders are affected. It is designed to make deferred maintenance visible and accountable.</p>
+        <p class="text-sm text-[#8891a8]">This is a demo using simulated data for a school design project.</p>
       </div>
     </section>
 
   </main>
 
-  <!-- Modal / Drawer -->
   <div id="modal" class="hidden fixed inset-0 z-50 items-start justify-end">
     <div id="overlay" class="modal-overlay absolute inset-0"></div>
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -185,15 +164,12 @@
           <button id="modal-close" aria-label="Close details" class="px-3 py-2 rounded bg-[#11131b]">Close</button>
         </div>
       </div>
-
       <div id="modal-body">
-        <!-- Status -->
         <div class="card p-3 mb-3">
           <div class="text-sm text-[#8891a8] mb-1">Status</div>
           <div id="modal-status" class="text-sm"></div>
           <div class="text-xs text-[#8891a8] mt-2" id="modal-age"></div>
         </div>
-
         <div class="mb-4">
           <h4 class="font-semibold mb-2">Location</h4>
           <div id="modal-map-wrap" class="card p-0 overflow-hidden" style="border-radius:8px">
@@ -201,17 +177,13 @@
           </div>
           <div id="modal-map-none" class="text-sm text-[#8891a8] hidden">Location data unavailable</div>
         </div>
-
         <div class="mb-4">
           <h4 class="font-semibold mb-2">Work Order Timeline</h4>
           <div id="timeline" class="timeline p-3 card"></div>
         </div>
-
         <div class="mb-4">
           <h4 class="font-semibold mb-2">Downstream Impact</h4>
-          <div id="impact" class="card p-3">
-            <!-- impact content -->
-          </div>
+          <div id="impact" class="card p-3"></div>
         </div>
       </div>
     </aside>

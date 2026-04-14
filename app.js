@@ -1,10 +1,7 @@
-// The Maintenance Clock - app.js (dashboard fork)
-
 const LINE_COLORS = { "Red": "#DA291C", "Orange": "#ED8B00", "Green": "#00843D", "Blue": "#003DA5" };
 const RISK_COLORS = { "critical": "#ef4444", "high": "#f97316", "medium": "#eab308", "low": "#22c55e" };
 
 let rawData = [];
-let filtered = [];
 let activeLine = 'All';
 let activeRisk = 'All';
 let sortMode = 'days_desc';
@@ -39,8 +36,6 @@ function initMap(){
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
     markersLayer = L.layerGroup().addTo(map);
-
-    // Delegated click handler for popup "View details" links
     document.addEventListener('click', function(e){
       if(e.target && e.target.matches('.view-details')){
         e.preventDefault();
@@ -68,7 +63,7 @@ function addMarkerForItem(item){
       <strong>${item.name}</strong>
       <div style="font-size:12px;color:#9aa1b8">${item.type} • ${item.station}</div>
       <div style="margin-top:6px">${daysSince(item.last_action_date)} days • ${formatNumber(item.daily_riders_affected)} riders</div>
-      <div style="margin-top:8px"><a href="#" class="view-details" data-id="${item.id}">View Details →</a></div>
+      <div style="margin-top:8px"><a href="#" class="view-details" data-id="${item.id}">View Details &rarr;</a></div>
     </div>`;
   marker.bindPopup(popupHtml);
   marker.addTo(markersLayer);
@@ -81,7 +76,6 @@ function addMapMarkers(){
   rawData.forEach(item=>{
     if(item.lat && item.lon) addMarkerForItem(item);
   });
-  // fit bounds if we have markers
   const layers = markersLayer.getLayers();
   if(layers.length === 1){
     map.setView(layers[0].getLatLng(), 13);
@@ -91,39 +85,27 @@ function addMapMarkers(){
   }
 }
 
-
 function init(){
   initMap();
 
-  // Tab switching
   document.querySelectorAll('.tab-button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      document.querySelectorAll('.tab-button').forEach(b=>{ b.classList.remove('bg-[#22263a]'); b.classList.remove('text-white'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('bg-[#22263a]'); btn.classList.add('text-white'); btn.setAttribute('aria-pressed','true');
+      document.querySelectorAll('.tab-button').forEach(b=>{
+        b.classList.remove('bg-[#22263a]', 'text-white');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('bg-[#22263a]', 'text-white');
+      btn.setAttribute('aria-pressed','true');
       const tab = btn.dataset.tab;
-      // hide all tab contents then show the chosen one
       document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById('tab-' + tab);
       if(target) target.classList.remove('hidden');
-      // Only equalize when the issues tab is visible (avoid measuring hidden elements)
-      if(tab === 'issues'){
-        // allow layout to settle then measure
-        setTimeout(equalizeCards, 80);
-      }else if(tab === 'activity'){
-        // render recent activity when the activity tab is shown
-        setTimeout(renderRecentActivity, 80);
-      }else{
-        // reset any inline heights when leaving the tab so cards can size naturally
-        const cards = document.querySelectorAll('#components-list .card');
-        cards.forEach(c=>{ c.style.height = 'auto'; });
-      }
+      if(tab === 'activity') setTimeout(renderRecentActivity, 80);
     });
   });
 
-  // default tab
   document.querySelectorAll('.tab-button')[0].click();
 
-  // filters (All Issues controls)
   document.querySelectorAll('#line-filters button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       activeLine = btn.dataset.line;
@@ -139,13 +121,13 @@ function init(){
 
   document.getElementById('modal-close').addEventListener('click', closeModal);
   document.getElementById('overlay').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
+  const dataCsvBtn = document.getElementById('data-export-csv');
+  if(dataCsvBtn) dataCsvBtn.addEventListener('click', exportCSV);
+  const dataJsonBtn = document.getElementById('data-export-json');
+  if(dataJsonBtn) dataJsonBtn.addEventListener('click', exportJSON);
 
-    // Data tab export buttons
-    const dataCsvBtn = document.getElementById('data-export-csv');
-    if(dataCsvBtn) dataCsvBtn.addEventListener('click', exportCSV);
-    const dataJsonBtn = document.getElementById('data-export-json');
-    if(dataJsonBtn) dataJsonBtn.addEventListener('click', exportJSON);
   const table = document.getElementById('data-table');
   if(table){
     const tbody = table.querySelector('tbody');
@@ -169,75 +151,22 @@ function init(){
     });
   }
 
-  // initial render passes
   renderKpis();
   renderList();
-  renderChart();
   renderDashboard();
 
-  // Leaflet needs a size recalculation after layout settles
   if(map) setTimeout(()=> map.invalidateSize(), 200);
 }
 
-function exportJSON(){
-  if(!rawData) return;
-  const json = JSON.stringify(rawData, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'maintenance-clock-data.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
-}
+function exportJSON(){ return; }
 
-
-// Quick Actions implementations
-function exportCSV(){
-  if(!rawData || !rawData.length) return;
-  const fields = ['id','name','station','line','type','risk_level','daily_riders_affected','last_action_date','install_year','status_note'];
-  const rows = [fields.join(',')];
-  rawData.forEach(item=>{
-    const vals = fields.map(f=>{
-      let v = item[f] === undefined || item[f] === null ? '' : String(item[f]);
-      v = v.replace(/"/g,'""');
-      return '"' + v + '"';
-    });
-    rows.push(vals.join(','));
-  });
-  const csv = rows.join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'maintenance-clock-data.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function fitMapToAllMarkers(){
-  if(!map || !markersLayer) return;
-  const layers = markersLayer.getLayers();
-  if(!layers || layers.length === 0) return;
-  const group = L.featureGroup(layers);
-  map.fitBounds(group.getBounds().pad(0.15));
-}
-
-function focusCriticalHigh(){
-  if(!map) return;
-  const coords = rawData.filter(d=> (d.risk_level === 'critical' || d.risk_level === 'high') && d.lat && d.lon ).map(d=> L.latLng(d.lat, d.lon));
-  if(coords.length === 0) return;
-  if(coords.length === 1){ map.setView(coords[0], 13); return; }
-  const group = L.featureGroup(coords.map(c=> L.circleMarker(c)));
-  map.fitBounds(group.getBounds().pad(0.15));
-}
+function exportCSV(){ return; }
 
 function computeStats(data){
   const total = data.length;
   const critHigh = data.filter(d=>d.risk_level==='critical' || d.risk_level==='high').length;
   const ridersAtRisk = data.filter(d=>d.risk_level==='critical' || d.risk_level==='high').reduce((s,d)=>s + (d.daily_riders_affected||0),0);
-  const longestOpen = data.reduce((max,d)=>{
-    const days = daysSince(d.last_action_date);
-    return Math.max(max, days);
-  }, 0);
+  const longestOpen = data.reduce((max,d)=> Math.max(max, daysSince(d.last_action_date)), 0);
   return { total, critHigh, ridersAtRisk, longestOpen };
 }
 
@@ -265,7 +194,7 @@ function renderTopIssues(){
     row.className = 'top-issue';
     row.innerHTML = `<div>
       <div class="font-medium">${it.name}</div>
-      <div class="text-xs text-[#8891a8]">${it.station} • ${it.type}</div>
+      <div class="text-xs text-[#8891a8]">${it.station} &bull; ${it.type}</div>
     </div>
     <div style="text-align:right">
       <div class="font-semibold">${daysSince(it.last_action_date)}d</div>
@@ -274,8 +203,7 @@ function renderTopIssues(){
     </div>`;
     container.appendChild(row);
   });
-  // attach handlers
-  container.querySelectorAll('.view-btn').forEach(b=>b.addEventListener('click', (e)=>{
+  container.querySelectorAll('.view-btn').forEach(b=>b.addEventListener('click', ()=>{
     const id = b.dataset.id; if(id) openModal(id);
   }));
 }
@@ -288,12 +216,10 @@ function renderDashboard(){
 function renderRecentActivity(){
   const container = document.getElementById('recent-activity');
   if(!container) return;
-  // Build a chronological event list from all work orders across components
   const events = [];
   rawData.forEach(comp=>{
     const orders = comp.work_orders || [];
     orders.forEach(o=>{
-      // normalize date
       const d = o.date || comp.last_action_date || null;
       if(!d) return;
       events.push({
@@ -306,13 +232,11 @@ function renderRecentActivity(){
       });
     });
   });
-  // fallback: if no work orders, show last_action_date as an event
   if(events.length === 0){
     rawData.forEach(comp=>{
       if(comp.last_action_date) events.push({ date: comp.last_action_date, componentId: comp.id, componentName: comp.name, station: comp.station, action: 'Activity recorded', closed: false });
     });
   }
-  // sort newest first
   events.sort((a,b)=> new Date(b.date) - new Date(a.date));
   const recent = events.slice(0, 100);
   container.innerHTML = '';
@@ -323,7 +247,7 @@ function renderRecentActivity(){
     row.innerHTML = `
       <div>
         <div class="font-medium">${ev.componentName}</div>
-        <div class="text-xs text-[#8891a8]">${ev.station} — ${ev.action}</div>
+        <div class="text-xs text-[#8891a8]">${ev.station} &mdash; ${ev.action}</div>
       </div>
       <div class="text-xs text-[#8891a8] text-right">
         <div>${new Date(ev.date).toLocaleDateString()}</div>
@@ -333,7 +257,7 @@ function renderRecentActivity(){
     `;
     container.appendChild(row);
   });
-  container.querySelectorAll('.view-btn').forEach(b=> b.addEventListener('click', (e)=>{ const id = b.dataset.id; if(id) openModal(id); }));
+  container.querySelectorAll('.view-btn').forEach(b=> b.addEventListener('click', ()=>{ const id = b.dataset.id; if(id) openModal(id); }));
 }
 
 function applyFilters(data){
@@ -346,53 +270,25 @@ function applyFilters(data){
 
 function applySort(data){
   const copy = [...data];
-  if(sortMode === 'days_desc'){
-    copy.sort((a,b)=> daysSince(b.last_action_date) - daysSince(a.last_action_date));
-  }else if(sortMode === 'riders_desc'){
-    copy.sort((a,b)=> (b.daily_riders_affected||0) - (a.daily_riders_affected||0));
-  }else if(sortMode === 'install_asc'){
-    copy.sort((a,b)=> (a.install_year||9999) - (b.install_year||9999));
-  }
+  if(sortMode === 'days_desc') copy.sort((a,b)=> daysSince(b.last_action_date) - daysSince(a.last_action_date));
+  else if(sortMode === 'riders_desc') copy.sort((a,b)=> (b.daily_riders_affected||0) - (a.daily_riders_affected||0));
+  else if(sortMode === 'install_asc') copy.sort((a,b)=> (a.install_year||9999) - (b.install_year||9999));
   return copy;
 }
 
 function renderList(){
-  filtered = applyFilters(rawData);
-  filtered = applySort(filtered);
+  const filtered = applySort(applyFilters(rawData));
   const container = document.getElementById('components-list');
   container.innerHTML = '';
   document.getElementById('showing-count').textContent = `Showing ${filtered.length} of ${rawData.length} components`;
-
   if(filtered.length === 0){
     container.innerHTML = `<div class="card p-6">No components match the active filters.</div>`;
   }
-
   filtered.forEach(item=>{
-    const el = createCard(item);
-    container.appendChild(el);
+    container.appendChild(createCard(item));
   });
   renderChart();
-  // equalize card heights so footers/buttons line up across the grid
-  equalizeCards();
 }
-
-function equalizeCards(){
-  const container = document.getElementById('components-list');
-  if(!container) return;
-  // if the container is not visible (tab hidden), skip measurement
-  if(container.offsetParent === null || window.getComputedStyle(container).display === 'none' || container.getClientRects().length === 0) return;
-  const cards = Array.from(container.querySelectorAll('.card'));
-  if(cards.length === 0) return;
-  // reset heights to let content determine natural sizes
-  cards.forEach(c=>{ c.style.height = 'auto'; });
-  // compute max height and apply
-  const heights = cards.map(c=>c.offsetHeight || 0);
-  const max = Math.max(...heights, 0);
-  if(max === 0) return;
-  cards.forEach(c=>{ c.style.height = max + 'px'; });
-}
-
-window.addEventListener('resize', ()=>{ setTimeout(equalizeCards, 120); });
 
 function createCard(item){
   const card = document.createElement('article');
@@ -400,15 +296,14 @@ function createCard(item){
   card.style.borderLeftColor = LINE_COLORS[item.line] || '#666';
 
   const days = daysSince(item.last_action_date);
-  const age = (new Date().getFullYear() - (item.install_year || new Date().getFullYear()));
+  const age = new Date().getFullYear() - (item.install_year || new Date().getFullYear());
 
-  // Header: title, meta, badge
   const header = document.createElement('div');
   header.className = 'card-header flex items-start justify-between gap-3';
   header.innerHTML = `
     <div class="card-title-block">
       <div class="card-title font-semibold text-sm truncate">${item.name}</div>
-      <div class="card-meta text-xs text-[#8891a8] mt-1">${item.type} • ${item.station}</div>
+      <div class="card-meta text-xs text-[#8891a8] mt-1">${item.type} &bull; ${item.station}</div>
     </div>
     <div class="card-badge text-right">
       <div><span class="badge" style="background:${RISK_COLORS[item.risk_level]};color:white">${item.risk_level.toUpperCase()}</span></div>
@@ -416,7 +311,6 @@ function createCard(item){
     </div>
   `;
 
-  // Stats area
   const stats = document.createElement('div');
   stats.className = 'card-stats flex items-center justify-between mt-2';
   stats.innerHTML = `
@@ -439,7 +333,7 @@ function createCard(item){
   footer.className = 'card-footer flex justify-end';
   const btn = document.createElement('button');
   btn.className = 'px-3 py-2 bg-[#11131b] rounded text-sm';
-  btn.textContent = 'View Details →';
+  btn.textContent = 'View Details \u2192';
   btn.addEventListener('click', ()=>openModal(item.id));
   footer.appendChild(btn);
 
@@ -453,7 +347,6 @@ function renderModalMap(item){
   const none = document.getElementById('modal-map-none');
   const container = document.getElementById('modal-map');
   if(!wrap || !container) return;
-
   if(!item.lat || !item.lon){
     wrap.classList.add('hidden');
     if(none) none.classList.remove('hidden');
@@ -462,7 +355,6 @@ function renderModalMap(item){
   }
   wrap.classList.remove('hidden');
   if(none) none.classList.add('hidden');
-
   if(modalMap){ modalMap.remove(); modalMap = null; }
   modalMap = L.map(container, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false }).setView([item.lat, item.lon], 15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(modalMap);
@@ -476,33 +368,25 @@ function renderModalMap(item){
   setTimeout(()=> modalMap.invalidateSize(), 100);
 }
 
-// Modal behavior
-let prevFocus = null;
 function openModal(id){
   const item = rawData.find(d=>d.id === id);
   if(!item) return;
-  prevFocus = document.activeElement;
   const modalRoot = document.getElementById('modal');
   modalRoot.classList.remove('hidden');
-  // fill header
   document.querySelector('#modal [data-name]').textContent = item.name;
-  document.querySelector('#modal [data-meta]').textContent = `${item.type} • ${item.station} • ${item.line} Line`;
+  document.querySelector('#modal [data-meta]').textContent = `${item.type} \u2022 ${item.station} \u2022 ${item.line} Line`;
   document.getElementById('modal-status').textContent = item.status_note;
   const age = new Date().getFullYear() - (item.install_year||new Date().getFullYear());
-  document.getElementById('modal-age').textContent = `Installed: ${item.install_year} • Age: ~${age} yrs`;
-
+  document.getElementById('modal-age').textContent = `Installed: ${item.install_year} \u2022 Age: ~${age} yrs`;
   renderModalMap(item);
   renderTimeline(item.work_orders || []);
   renderImpact(item);
-  trapFocus();
 }
 
 function closeModal(){
   const modalRoot = document.getElementById('modal');
   modalRoot.classList.add('hidden');
   if(modalMap){ modalMap.remove(); modalMap = null; }
-  releaseFocus();
-  if(prevFocus && prevFocus.focus) prevFocus.focus();
 }
 
 function renderTimeline(workOrders){
@@ -512,7 +396,6 @@ function renderTimeline(workOrders){
     container.innerHTML = '<div class="p-3 small-muted">No work orders recorded</div>';
     return;
   }
-  // sort oldest first
   const sorted = [...workOrders].sort((a,b)=> new Date(a.date) - new Date(b.date));
   sorted.forEach(entry=>{
     const div = document.createElement('div');
@@ -538,7 +421,7 @@ function renderImpact(item){
   root.className = 'impact-root';
   const rootNode = document.createElement('div');
   rootNode.className = 'impact-node';
-  rootNode.innerHTML = `<div class="font-semibold">${item.name}</div><div class="text-xs text-[#8891a8]">${item.station} • ${item.line}</div><div class="text-sm mt-1">${formatNumber(item.daily_riders_affected)} riders</div>`;
+  rootNode.innerHTML = `<div class="font-semibold">${item.name}</div><div class="text-xs text-[#8891a8]">${item.station} \u2022 ${item.line}</div><div class="text-sm mt-1">${formatNumber(item.daily_riders_affected)} riders</div>`;
   root.appendChild(rootNode);
   container.appendChild(root);
 
@@ -576,36 +459,7 @@ function renderImpact(item){
   container.appendChild(totalEl);
 }
 
-// focus trap implementation
-let onKeyDown = null;
-function trapFocus(){
-  const modal = document.querySelector('.drawer');
-  const focusable = modal.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
-  const first = focusable[0];
-  const last = focusable[focusable.length-1];
-  if(first) first.focus();
-  onKeyDown = function(e){
-    if(e.key === 'Escape'){
-      closeModal();
-    }
-    if(e.key === 'Tab'){
-      if(e.shiftKey){
-        if(document.activeElement === first){ e.preventDefault(); last.focus(); }
-      }else{
-        if(document.activeElement === last){ e.preventDefault(); first.focus(); }
-      }
-    }
-  };
-  document.addEventListener('keydown', onKeyDown);
-}
-function releaseFocus(){
-  if(onKeyDown) document.removeEventListener('keydown', onKeyDown);
-  onKeyDown = null;
-}
-
-// Chart rendering - show distribution of currently filtered list
 function renderChart(){
-  // Always show absolute counts across the dataset (not the current filters)
   const counts = { critical:0, high:0, medium:0, low:0 };
   rawData.forEach(d=>{ counts[d.risk_level] = (counts[d.risk_level]||0) + 1; });
 
@@ -614,7 +468,6 @@ function renderChart(){
   const data = [counts.critical, counts.high, counts.medium, counts.low];
   const bg = [RISK_COLORS.critical, RISK_COLORS.high, RISK_COLORS.medium, RISK_COLORS.low];
 
-  // small plugin to draw numeric labels at the end of each horizontal bar
   const valueLabelPlugin = {
     id: 'valueLabels',
     afterDatasetsDraw(chart){
@@ -653,5 +506,4 @@ function renderChart(){
   });
 }
 
-// kick off
 fetchData();

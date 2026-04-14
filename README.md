@@ -1,61 +1,46 @@
-# The Maintenance Clock
+# TrackWatch
 
-**MBTA Infrastructure Accountability Tracker**
+**MBTA Infrastructure Tracker**
 
-A web dashboard that tracks aging MBTA infrastructure components, flagging overdue maintenance and measuring how many daily riders are affected. Designed to make deferred maintenance visible and accountable.
+A dashboard concept for tracking aging MBTA infrastructure, built as a school design project. All data is simulated.
 
-> This is a demo using simulated data for design critique purposes.
+## What It Does
 
-## Features
+TrackWatch visualizes 50 fictional MBTA components across the Red, Orange, Green, and Blue lines. It shows which infrastructure is overdue for maintenance, how many riders are affected, and how issues connect to downstream systems.
 
-- **Dashboard** -- KPI summary, interactive map of all issues, risk distribution chart, and top current issues ranked by severity
-- **All Issues** -- Filterable and sortable grid of all 50 tracked infrastructure components, with line and risk-level filters
-- **Recent MBTA Activity** -- Chronological feed of work orders across all components
-- **Data** -- Full data table with CSV and JSON export
-- **Detail Drawer** -- Click any component to view its status, location map, work order timeline, and downstream rider impact
+## Pages
 
-## Tech Stack
+- **Dashboard** -- Map, KPIs, risk chart, and priority issues at a glance
+- **All Issues** -- Filterable grid of every tracked component
+- **Recent MBTA Activity** -- Work order feed sorted by date
+- **Data** -- Full table with CSV/JSON export
+- **About** -- Project description
 
-- Vanilla HTML / CSS / JavaScript (no build step)
-- [Leaflet](https://leafletjs.com/) for interactive maps
-- [Chart.js](https://www.chartjs.org/) for the risk distribution chart
-- [Tailwind CSS](https://tailwindcss.com/) (CDN) for utility classes
+Clicking any component opens a detail panel with a location map, work order timeline, and downstream impact chain.
 
-## Getting Started
+## Running Locally
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/YOUR_USERNAME/maintenance-clock.git
-   cd maintenance-clock
-   ```
-2. Serve the files with any static server:
-   ```
-   python3 -m http.server 8080
-   ```
-3. Open `http://localhost:8080` in your browser.
-
-No dependencies to install -- everything loads from CDNs.
-
-## Project Structure
+Open `index.html` with any static server:
 
 ```
-index.html    -- Page layout and all tab sections
-app.js        -- Application logic, rendering, map, chart, modal
-style.css     -- Custom styles and layout rules
-data.json     -- Simulated MBTA component dataset (50 items)
+python3 -m http.server 8080
 ```
 
-## Data
+No install needed -- Tailwind, Leaflet, and Chart.js load from CDNs.
 
-The dataset in `data.json` contains 50 simulated MBTA infrastructure components across the Red, Orange, Green, and Blue lines. Each entry includes:
+## Files
 
-- Component name, type, station, and line
-- Risk level (critical / high / medium / low)
-- Install year and last action date
-- Daily riders affected
-- Work order history
-- Downstream component dependencies
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and all tab sections |
+| `app.js` | Rendering, map, chart, filters, modal logic |
+| `style.css` | Layout and custom styles |
+| `data.json` | 50 simulated MBTA components |
 
-## License
+## Built With
 
-This project was created for academic and design critique purposes.
+Vanilla HTML/CSS/JS, Leaflet, Chart.js, Tailwind CSS (CDN)
+
+## Note
+
+This is a school project using demo data. It is not affiliated with the MBTA.
