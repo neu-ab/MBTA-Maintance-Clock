@@ -1,0 +1,963 @@
+[
+  {
+    "id": "comp-001",
+    "name": "Kenmore Signal Controller B",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Kenmore",
+    "lat": 42.348877,
+    "lon": -71.095141,
+    "install_year": 1991,
+    "risk_level": "critical",
+    "last_action_date": "2023-08-14",
+    "daily_riders_affected": 41200,
+    "status_note": "Temporary bypass installed. Full replacement pending budget approval.",
+    "work_orders": [
+      { "date": "2021-03-10", "action": "Flagged in annual track inspection", "closed": false },
+      { "date": "2022-07-22", "action": "Temporary fix applied; component not replaced", "closed": true },
+      { "date": "2023-08-14", "action": "Replacement parts ordered; delivery delayed", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Boylston Signal Hub", "station": "Boylston", "daily_riders": 18400 },
+      { "name": "Park St. Switch Array East", "station": "Park Street", "daily_riders": 63500 }
+    ]
+  },
+  {
+    "id": "comp-002",
+    "name": "Park Street Track Switch North",
+    "type": "Track Switch",
+    "line": "Red",
+    "station": "Park Street",
+    "lat": 42.356395,
+    "lon": -71.062424,
+    "install_year": 1989,
+    "risk_level": "high",
+    "last_action_date": "2022-05-10",
+    "daily_riders_affected": 52000,
+    "status_note": "Intermittent misalignment; manual resets required during peak hours.",
+    "work_orders": [
+      { "date": "2019-11-02", "action": "Worn actuator flagged", "closed": true },
+      { "date": "2021-09-15", "action": "Calibration and temporary shimming", "closed": true },
+      { "date": "2022-05-10", "action": "Repeat failures under high load", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Downtown Crossing Signal Relay", "station": "Downtown Crossing", "daily_riders": 71000 }
+    ]
+  },
+  {
+    "id": "comp-003",
+    "name": "Davis Station Elevator A",
+    "type": "Elevator / Escalator",
+    "line": "Red",
+    "station": "Davis",
+    "lat": 42.396735,
+    "lon": -71.121820,
+    "install_year": 2005,
+    "risk_level": "critical",
+    "last_action_date": "2022-12-04",
+    "daily_riders_affected": 5200,
+    "status_note": "Out of service; accessibility impacted. Parts on backorder.",
+    "work_orders": [
+      { "date": "2020-06-01", "action": "Routine inspection flagged motor wear", "closed": true },
+      { "date": "2021-08-30", "action": "Emergency cab replacement scheduled", "closed": true },
+      { "date": "2022-12-04", "action": "Shaft seizure; awaiting replacement motor", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-004",
+    "name": "Between Kendall/MIT and Charles/MGH Rail Segment",
+    "type": "Rail Segment",
+    "line": "Red",
+    "station": "Kendall/MIT - Charles/MGH",
+    "lat": 42.361929,
+    "lon": -71.078338,
+    "install_year": 1973,
+    "risk_level": "medium",
+    "last_action_date": "2024-03-12",
+    "daily_riders_affected": 15000,
+    "status_note": "Track joint fatigue identified; nightly slow orders in place.",
+    "work_orders": [
+      { "date": "2023-01-18", "action": "Ultrasonic testing scheduled", "closed": true },
+      { "date": "2024-03-12", "action": "Nightly slow orders set after vibration readings", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Charles/MGH Switch Array", "station": "Charles/MGH", "daily_riders": 12000 }
+    ]
+  },
+  {
+    "id": "comp-005",
+    "name": "Government Center Power Substation",
+    "type": "Power Substation",
+    "line": "Green",
+    "station": "Government Center",
+    "lat": 42.360071,
+    "lon": -71.058250,
+    "install_year": 1970,
+    "risk_level": "critical",
+    "last_action_date": "2021-11-02",
+    "daily_riders_affected": 76000,
+    "status_note": "Aging transformers; single-point failure risk for Green/Blue trunk.",
+    "work_orders": [
+      { "date": "2018-02-15", "action": "Load balancing modifications", "closed": true },
+      { "date": "2020-10-30", "action": "Partial relay upgrade", "closed": true },
+      { "date": "2021-11-02", "action": "Critical transformer flagged; replacement unfunded", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Government Center Traction Bus", "station": "Government Center", "daily_riders": 76000 },
+      { "name": "Aquarium Feeder Substation", "station": "Aquarium", "daily_riders": 9000 }
+    ]
+  },
+  {
+    "id": "comp-006",
+    "name": "Back Bay Fare Gate Array South",
+    "type": "Fare Gate Array",
+    "line": "Orange",
+    "station": "Back Bay",
+    "lat": 42.347361,
+    "lon": -71.075617,
+    "install_year": 1998,
+    "risk_level": "high",
+    "last_action_date": "2023-06-21",
+    "daily_riders_affected": 48000,
+    "status_note": "Intermittent failures causing queued entries during peak commute.",
+    "work_orders": [
+      { "date": "2021-04-12", "action": "Gate sensor replacement", "closed": true },
+      { "date": "2022-09-09", "action": "Software patch applied", "closed": true },
+      { "date": "2023-06-21", "action": "Recurring jam reported; vendor service needed", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-007",
+    "name": "Fenway Overhead Catenary - Kenmore approach",
+    "type": "Overhead Catenary",
+    "line": "Green",
+    "station": "Fenway",
+    "lat": 42.346680,
+    "lon": -71.097219,
+    "install_year": 1996,
+    "risk_level": "medium",
+    "last_action_date": "2024-01-25",
+    "daily_riders_affected": 8200,
+    "status_note": "Wire abrasion noted; scheduled for off-peak maintenance.",
+    "work_orders": [
+      { "date": "2022-02-20", "action": "Routine tension adjustments", "closed": true },
+      { "date": "2024-01-25", "action": "Abrasion noticed; spare wire procurement", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Longwood Medical Area Feeder", "station": "Longwood Medical Area", "daily_riders": 11000 }
+    ]
+  },
+  {
+    "id": "comp-008",
+    "name": "South Station Platform 4",
+    "type": "Station Platform",
+    "line": "Red",
+    "station": "South Station",
+    "lat": 42.352271,
+    "lon": -71.055242,
+    "install_year": 1967,
+    "risk_level": "high",
+    "last_action_date": "2022-08-01",
+    "daily_riders_affected": 68000,
+    "status_note": "Edge settling and tile cracks; tripping hazards reported.",
+    "work_orders": [
+      { "date": "2020-03-10", "action": "Minor tile patching", "closed": true },
+      { "date": "2022-08-01", "action": "Structural assessment recommended", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Broadway Track Segment", "station": "Broadway", "daily_riders": 7200 }
+    ]
+  },
+  {
+    "id": "comp-009",
+    "name": "Andrew Station Elevator 2",
+    "type": "Elevator / Escalator",
+    "line": "Red",
+    "station": "Andrew",
+    "lat": 42.330154,
+    "lon": -71.057655,
+    "install_year": 2002,
+    "risk_level": "medium",
+    "last_action_date": "2024-07-19",
+    "daily_riders_affected": 8300,
+    "status_note": "Intermittent door sensor faults; vendor scheduled for maintenance.",
+    "work_orders": [
+      { "date": "2021-05-02", "action": "Door sensor replaced", "closed": true },
+      { "date": "2024-07-19", "action": "Recurring alarms during peak loads", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-010",
+    "name": "Park Street Signal Relay A",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Park Street",
+    "lat": 42.356395,
+    "lon": -71.062424,
+    "install_year": 1988,
+    "risk_level": "high",
+    "last_action_date": "2023-04-30",
+    "daily_riders_affected": 78000,
+    "status_note": "Legacy relay modules; intermittent timing errors observed.",
+    "work_orders": [
+      { "date": "2019-12-15", "action": "Relay cleaning and calibration", "closed": true },
+      { "date": "2021-10-22", "action": "Timing parameters re-tuned", "closed": true },
+      { "date": "2023-04-30", "action": "Repeat timing regression; escalation pending", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Downtown Crossing Signal Hub", "station": "Downtown Crossing", "daily_riders": 71000 },
+      { "name": "Government Center Node", "station": "Government Center", "daily_riders": 76000 }
+    ]
+  },
+  {
+    "id": "comp-011",
+    "name": "Broadway Third Rail Segment",
+    "type": "Third Rail Segment",
+    "line": "Red",
+    "station": "Broadway",
+    "lat": 42.333174,
+    "lon": -71.053917,
+    "install_year": 1976,
+    "risk_level": "medium",
+    "last_action_date": "2024-02-11",
+    "daily_riders_affected": 7200,
+    "status_note": "Insulator degradation found; monitoring deployed.",
+    "work_orders": [
+      { "date": "2020-01-05", "action": "Insulator inspection", "closed": true },
+      { "date": "2024-02-11", "action": "Replace corroded insulators", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-012",
+    "name": "North Quincy Track Switch South",
+    "type": "Track Switch",
+    "line": "Red",
+    "station": "North Quincy",
+    "lat": 42.276302,
+    "lon": -71.020505,
+    "install_year": 1993,
+    "risk_level": "low",
+    "last_action_date": "2025-01-08",
+    "daily_riders_affected": 4200,
+    "status_note": "Minor wear; monitored during scheduled track windows.",
+    "work_orders": [
+      { "date": "2023-06-10", "action": "Grease and alignment check", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-013",
+    "name": "Wollaston Platform East",
+    "type": "Station Platform",
+    "line": "Red",
+    "station": "Wollaston",
+    "lat": 42.266433,
+    "lon": -71.020172,
+    "install_year": 1968,
+    "risk_level": "low",
+    "last_action_date": "2025-09-03",
+    "daily_riders_affected": 3800,
+    "status_note": "Routine wear; station staff performing daily checks.",
+    "work_orders": [
+      { "date": "2024-05-01", "action": "Non-structural tile repairs", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-014",
+    "name": "Government Center Tunnel Section A",
+    "type": "Tunnel Section",
+    "line": "Blue",
+    "station": "Government Center",
+    "lat": 42.360071,
+    "lon": -71.058250,
+    "install_year": 1965,
+    "risk_level": "critical",
+    "last_action_date": "2021-06-29",
+    "daily_riders_affected": 76000,
+    "status_note": "Water infiltration and spalling; long-term remediation unfunded.",
+    "work_orders": [
+      { "date": "2017-03-12", "action": "Leak sealing trial", "closed": true },
+      { "date": "2021-06-29", "action": "Structural assessment flagged major concerns", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "State Tunnel Relief", "station": "State", "daily_riders": 54000 }
+    ]
+  },
+  {
+    "id": "comp-015",
+    "name": "Aquarium Signal Controller",
+    "type": "Signal Controller",
+    "line": "Blue",
+    "station": "Aquarium",
+    "lat": 42.359983,
+    "lon": -71.051652,
+    "install_year": 1990,
+    "risk_level": "high",
+    "last_action_date": "2023-02-10",
+    "daily_riders_affected": 12000,
+    "status_note": "Aging controllers; vendor notes obsolescence of parts.",
+    "work_orders": [
+      { "date": "2020-12-01", "action": "Signal timing review", "closed": true },
+      { "date": "2023-02-10", "action": "Controller intermittently dropping phase", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Maverick Signal Node", "station": "Maverick", "daily_riders": 9000 }
+    ]
+  },
+  {
+    "id": "comp-016",
+    "name": "Back of the Hill Overhead Catenary",
+    "type": "Overhead Catenary",
+    "line": "Green",
+    "station": "Back of the Hill",
+    "install_year": 1999,
+    "risk_level": "low",
+    "last_action_date": "2025-03-18",
+    "daily_riders_affected": 900,
+    "status_note": "Minor wear on rural section of E branch.",
+    "work_orders": [
+      { "date": "2024-09-11", "action": "Visual inspection passed", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-017",
+    "name": "Braintree Substation",
+    "type": "Power Substation",
+    "line": "Red",
+    "station": "Braintree",
+    "lat": 42.033362,
+    "lon": -71.002079,
+    "install_year": 1972,
+    "risk_level": "high",
+    "last_action_date": "2022-04-05",
+    "daily_riders_affected": 5400,
+    "status_note": "Aging switchgear; redundancy limited during maintenance.",
+    "work_orders": [
+      { "date": "2019-07-22", "action": "Capacity test performed", "closed": true },
+      { "date": "2022-04-05", "action": "Grounding rod corrosion noted", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-018",
+    "name": "North Station Fare Gate Array West",
+    "type": "Fare Gate Array",
+    "line": "Orange",
+    "station": "North Station",
+    "lat": 42.365548,
+    "lon": -71.061733,
+    "install_year": 2001,
+    "risk_level": "medium",
+    "last_action_date": "2024-11-07",
+    "daily_riders_affected": 24000,
+    "status_note": "Intermittent card reader errors during wet weather.",
+    "work_orders": [
+      { "date": "2022-10-10", "action": "Reader seals replaced", "closed": true },
+      { "date": "2024-11-07", "action": "Recurring errors with vendor firmware update pending", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-019",
+    "name": "Back Bay Track Switch East",
+    "type": "Track Switch",
+    "line": "Orange",
+    "station": "Back Bay",
+    "install_year": 1996,
+    "risk_level": "medium",
+    "last_action_date": "2024-06-02",
+    "daily_riders_affected": 48000,
+    "status_note": "Hydraulic actuator shows slow response under load.",
+    "work_orders": [
+      { "date": "2023-03-14", "action": "Hydraulic seals replaced", "closed": true },
+      { "date": "2024-06-02", "action": "Actuator replacement scheduled", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Mass Ave Relay", "station": "Massachusetts Avenue", "daily_riders": 15000 }
+    ]
+  },
+  {
+    "id": "comp-020",
+    "name": "Forest Hills Station Elevator C",
+    "type": "Elevator / Escalator",
+    "line": "Orange",
+    "station": "Forest Hills",
+    "lat": 42.300507,
+    "lon": -71.113686,
+    "install_year": 1994,
+    "risk_level": "critical",
+    "last_action_date": "2021-02-18",
+    "daily_riders_affected": 32000,
+    "status_note": "Long-term outages affecting accessibility; repeated failures.",
+    "work_orders": [
+      { "date": "2018-05-01", "action": "Cab replacement footings installed", "closed": true },
+      { "date": "2021-02-18", "action": "Full outage; parts back-ordered", "closed": false },
+      { "date": "2022-01-20", "action": "Interim shuttle required for accessibility", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-021",
+    "name": "Copley Signal Hub",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Copley",
+    "lat": 42.349365,
+    "lon": -71.076700,
+    "install_year": 1992,
+    "risk_level": "medium",
+    "last_action_date": "2025-12-12",
+    "daily_riders_affected": 10200,
+    "status_note": "Signal timing anomalies during events at the Prudential area.",
+    "work_orders": [
+      { "date": "2023-05-05", "action": "Timing audit performed", "closed": true },
+      { "date": "2025-12-12", "action": "Adjusted for event service; monitoring", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Prudential Feeder Node", "station": "Prudential", "daily_riders": 9500 }
+    ]
+  },
+  {
+    "id": "comp-022",
+    "name": "Symphony Station Platform 2",
+    "type": "Station Platform",
+    "line": "Green",
+    "station": "Symphony",
+    "install_year": 1987,
+    "risk_level": "low",
+    "last_action_date": "2025-07-01",
+    "daily_riders_affected": 7200,
+    "status_note": "Routine maintenance completed last month.",
+    "work_orders": [
+      { "date": "2025-07-01", "action": "Non-structural tile repairs", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-023",
+    "name": "Harvard Ave Track Segment (B)",
+    "type": "Rail Segment",
+    "line": "Green",
+    "station": "Harvard Ave",
+    "lat": 42.349214,
+    "lon": -71.125612,
+    "install_year": 1990,
+    "risk_level": "high",
+    "last_action_date": "2023-10-09",
+    "daily_riders_affected": 9200,
+    "status_note": "Repeated binding reported on cold mornings.",
+    "work_orders": [
+      { "date": "2021-11-11", "action": "Cold-weather lubrication added", "closed": true },
+      { "date": "2023-10-09", "action": "Grinding scheduled after noise complaints", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Packards Corner Signal Node", "station": "Packards Corner", "daily_riders": 7600 }
+    ]
+  },
+  {
+    "id": "comp-024",
+    "name": "Heath Street Overhead Line",
+    "type": "Overhead Catenary",
+    "line": "Green",
+    "station": "Heath Street",
+    "install_year": 2000,
+    "risk_level": "low",
+    "last_action_date": "2024-08-19",
+    "daily_riders_affected": 600,
+    "status_note": "Minor span anchor corrosion; routine replacement pending.",
+    "work_orders": [
+      { "date": "2024-08-19", "action": "Span anchor inspection", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-025",
+    "name": "Downtown Crossing Power Bus",
+    "type": "Power Substation",
+    "line": "Orange",
+    "station": "Downtown Crossing",
+    "lat": 42.355438,
+    "lon": -71.060204,
+    "install_year": 1975,
+    "risk_level": "critical",
+    "last_action_date": "2022-03-02",
+    "daily_riders_affected": 71000,
+    "status_note": "Single-feed vulnerability during maintenance windows.",
+    "work_orders": [
+      { "date": "2018-06-12", "action": "Feeder reroute tested", "closed": true },
+      { "date": "2022-03-02", "action": "Backup feeder failure observed", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "State Feeder", "station": "State", "daily_riders": 54000 }
+    ]
+  },
+  {
+    "id": "comp-026",
+    "name": "Tufts Medical Center Track Switch",
+    "type": "Track Switch",
+    "line": "Orange",
+    "station": "Tufts Medical Center",
+    "install_year": 1999,
+    "risk_level": "low",
+    "last_action_date": "2025-04-11",
+    "daily_riders_affected": 12000,
+    "status_note": "Predictive maintenance scheduled annually.",
+    "work_orders": [
+      { "date": "2024-11-11", "action": "Routine lubrication", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-027",
+    "name": "Chinatown Signal Node",
+    "type": "Signal Controller",
+    "line": "Orange",
+    "station": "Chinatown",
+    "lat": 42.351982,
+    "lon": -71.062582,
+    "install_year": 1994,
+    "risk_level": "high",
+    "last_action_date": "2024-09-17",
+    "daily_riders_affected": 21000,
+    "status_note": "Intermittent synchronization loss between nearby relays.",
+    "work_orders": [
+      { "date": "2022-02-18", "action": "Relay firmware update", "closed": true },
+      { "date": "2024-09-17", "action": "Repeat sync loss; vendor onsite", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Downtown Crossing Relay", "station": "Downtown Crossing", "daily_riders": 71000 }
+    ]
+  },
+  {
+    "id": "comp-028",
+    "name": "Forest Hills Tunnel Vent",
+    "type": "Tunnel Section",
+    "line": "Orange",
+    "station": "Forest Hills",
+    "install_year": 1969,
+    "risk_level": "medium",
+    "last_action_date": "2023-12-12",
+    "daily_riders_affected": 32000,
+    "status_note": "Ventilation dampers corroded; scheduled replacement.",
+    "work_orders": [
+      { "date": "2021-07-09", "action": "Damper inspection", "closed": true },
+      { "date": "2023-12-12", "action": "Partial damper replacement planned", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-029",
+    "name": "Revere Beach Signal Array",
+    "type": "Signal Controller",
+    "line": "Blue",
+    "station": "Revere Beach",
+    "lat": 42.408740,
+    "lon": -70.992349,
+    "install_year": 1995,
+    "risk_level": "low",
+    "last_action_date": "2025-06-14",
+    "daily_riders_affected": 2800,
+    "status_note": "Routine vendor visits maintain service.",
+    "work_orders": [
+      { "date": "2025-06-14", "action": "Routine calibration", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-030",
+    "name": "Wonderland Platform Canopy",
+    "type": "Station Platform",
+    "line": "Blue",
+    "station": "Wonderland",
+    "lat": 42.413420,
+    "lon": -70.991600,
+    "install_year": 1978,
+    "risk_level": "medium",
+    "last_action_date": "2024-04-04",
+    "daily_riders_affected": 3400,
+    "status_note": "Canopy supports corroding; localized repairs performed.",
+    "work_orders": [
+      { "date": "2022-08-08", "action": "Corrosion treatment applied", "closed": true },
+      { "date": "2024-04-04", "action": "Additional local repairs scheduled", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-031",
+    "name": "Government Center Fare Gates",
+    "type": "Fare Gate Array",
+    "line": "Green",
+    "station": "Government Center",
+    "lat": 42.360071,
+    "lon": -71.058250,
+    "install_year": 2004,
+    "risk_level": "high",
+    "last_action_date": "2023-09-30",
+    "daily_riders_affected": 76000,
+    "status_note": "High dwell times during events; partial gate outages.",
+    "work_orders": [
+      { "date": "2021-02-12", "action": "Reader retrofit", "closed": true },
+      { "date": "2023-09-30", "action": "Multiple gates offline; vendor engaged", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-032",
+    "name": "Sullivan Square Track Segment",
+    "type": "Rail Segment",
+    "line": "Orange",
+    "station": "Sullivan Square",
+    "lat": 42.384327,
+    "lon": -71.074630,
+    "install_year": 1980,
+    "risk_level": "low",
+    "last_action_date": "2025-02-20",
+    "daily_riders_affected": 5400,
+    "status_note": "Minor joint maintenance completed.",
+    "work_orders": [
+      { "date": "2025-02-20", "action": "Joint clamp replacement", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-033",
+    "name": "Harvard Station Platform East",
+    "type": "Station Platform",
+    "line": "Red",
+    "station": "Harvard",
+    "lat": 42.373362,
+    "lon": -71.118956,
+    "install_year": 1968,
+    "risk_level": "critical",
+    "last_action_date": "2021-05-14",
+    "daily_riders_affected": 43000,
+    "status_note": "Platform subsidence in localized area; temporary barriers in place.",
+    "work_orders": [
+      { "date": "2019-10-10", "action": "Survey and monitoring installed", "closed": true },
+      { "date": "2021-05-14", "action": "Subsurface repair deferred for funding", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Porter Junction", "station": "Porter", "daily_riders": 8200 }
+    ]
+  },
+  {
+    "id": "comp-034",
+    "name": "Allston St Signal Controller",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Allston St",
+    "lat": 42.348570,
+    "lon": -71.130450,
+    "install_year": 1998,
+    "risk_level": "low",
+    "last_action_date": "2025-10-16",
+    "daily_riders_affected": 2600,
+    "status_note": "Monitoring shows stable operation after upgrade.",
+    "work_orders": [
+      { "date": "2025-10-16", "action": "Controller firmware upgrade", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-035",
+    "name": "Brookline Village Tunnel Portal",
+    "type": "Tunnel Section",
+    "line": "Green",
+    "station": "Brookline Village",
+    "lat": 42.333500,
+    "lon": -71.118800,
+    "install_year": 1975,
+    "risk_level": "medium",
+    "last_action_date": "2024-05-30",
+    "daily_riders_affected": 4200,
+    "status_note": "Minor drainage improvements scheduled.",
+    "work_orders": [
+      { "date": "2023-08-08", "action": "Drainage channel cleared", "closed": true },
+      { "date": "2024-05-30", "action": "Additional liners to be installed", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-036",
+    "name": "Reservoir Signal Relay",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Reservoir",
+    "install_year": 1995,
+    "risk_level": "low",
+    "last_action_date": "2025-11-20",
+    "daily_riders_affected": 2000,
+    "status_note": "Standard end-of-life replacement planned within budget.",
+    "work_orders": [
+      { "date": "2024-12-10", "action": "Parts ordered for scheduled replacement", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-037",
+    "name": "Waban Switch Array",
+    "type": "Track Switch",
+    "line": "Green",
+    "station": "Waban",
+    "install_year": 1986,
+    "risk_level": "medium",
+    "last_action_date": "2024-10-02",
+    "daily_riders_affected": 1800,
+    "status_note": "Remote heating keeps switches operational in winter.",
+    "work_orders": [
+      { "date": "2024-10-02", "action": "Heater controls inspected", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-038",
+    "name": "Brigham Circle Signal Node",
+    "type": "Signal Controller",
+    "line": "Green",
+    "station": "Brigham Circle",
+    "lat": 42.333656,
+    "lon": -71.106027,
+    "install_year": 1997,
+    "risk_level": "high",
+    "last_action_date": "2023-03-03",
+    "daily_riders_affected": 5400,
+    "status_note": "Controller modules reaching end of support life.",
+    "work_orders": [
+      { "date": "2021-01-14", "action": "Module swap performed", "closed": true },
+      { "date": "2023-03-03", "action": "Module failure during peak; replacement delayed", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-039",
+    "name": "Heath Street Platform Stairwell",
+    "type": "Station Platform",
+    "line": "Green",
+    "station": "Heath Street",
+    "install_year": 2001,
+    "risk_level": "low",
+    "last_action_date": "2026-01-05",
+    "daily_riders_affected": 300,
+    "status_note": "Minor cosmetic repairs completed.",
+    "work_orders": [
+      { "date": "2026-01-05", "action": "Paint and handrail work", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-040",
+    "name": "South Station Escalator 9",
+    "type": "Elevator / Escalator",
+    "line": "Red",
+    "station": "South Station",
+    "lat": 42.352271,
+    "lon": -71.055242,
+    "install_year": 2000,
+    "risk_level": "high",
+    "last_action_date": "2024-12-01",
+    "daily_riders_affected": 68000,
+    "status_note": "Frequent stoppages during peak loads; parts ordered.",
+    "work_orders": [
+      { "date": "2022-06-14", "action": "Step chain inspected", "closed": true },
+      { "date": "2024-12-01", "action": "Brake system replacement pending", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-041",
+    "name": "Orient Heights Signal Relay",
+    "type": "Signal Controller",
+    "line": "Blue",
+    "station": "Orient Heights",
+    "lat": 42.375827,
+    "lon": -71.003525,
+    "install_year": 1993,
+    "risk_level": "low",
+    "last_action_date": "2025-08-02",
+    "daily_riders_affected": 1600,
+    "status_note": "Stable operation after recent firmware refresh.",
+    "work_orders": [
+      { "date": "2025-08-02", "action": "Firmware refresh complete", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-042",
+    "name": "Beachmont Power Line",
+    "type": "Power Substation",
+    "line": "Blue",
+    "station": "Beachmont",
+    "lat": 42.383951,
+    "lon": -70.999867,
+    "install_year": 1974,
+    "risk_level": "medium",
+    "last_action_date": "2024-03-03",
+    "daily_riders_affected": 2200,
+    "status_note": "Redundant feeder tested but requires periodic maintenance.",
+    "work_orders": [
+      { "date": "2022-02-01", "action": "Feeder maintenance performed", "closed": true },
+      { "date": "2024-03-03", "action": "Load test scheduled", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-043",
+    "name": "State Station Escalator North",
+    "type": "Elevator / Escalator",
+    "line": "Orange",
+    "station": "State",
+    "lat": 42.358978,
+    "lon": -71.057598,
+    "install_year": 1997,
+    "risk_level": "high",
+    "last_action_date": "2023-11-12",
+    "daily_riders_affected": 54000,
+    "status_note": "Escalator tripping causing temporary reversals; safety review ongoing.",
+    "work_orders": [
+      { "date": "2020-09-10", "action": "Motor bearings replaced", "closed": true },
+      { "date": "2023-11-12", "action": "Unexpected stops during peak; vendor investigation", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-044",
+    "name": "Bowdoin Track Segment",
+    "type": "Rail Segment",
+    "line": "Blue",
+    "station": "Bowdoin",
+    "install_year": 1982,
+    "risk_level": "low",
+    "last_action_date": "2025-04-07",
+    "daily_riders_affected": 2600,
+    "status_note": "Minor maintenance completed during service break.",
+    "work_orders": [
+      { "date": "2025-04-07", "action": "Rail resurfacing complete", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-045",
+    "name": "Charles/MGH Platform Edge",
+    "type": "Station Platform",
+    "line": "Red",
+    "station": "Charles/MGH",
+    "lat": 42.361436,
+    "lon": -71.070120,
+    "install_year": 1990,
+    "risk_level": "medium",
+    "last_action_date": "2024-09-01",
+    "daily_riders_affected": 12500,
+    "status_note": "Tactile strip repairs scheduled.",
+    "work_orders": [
+      { "date": "2023-02-22", "action": "Tactile strip inspection", "closed": true },
+      { "date": "2024-09-01", "action": "Replacement sections ordered", "closed": false }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-046",
+    "name": "JFK/UMass Switchyard",
+    "type": "Track Switch",
+    "line": "Red",
+    "station": "JFK/UMass",
+    "lat": 42.300523,
+    "lon": -71.061648,
+    "install_year": 1985,
+    "risk_level": "critical",
+    "last_action_date": "2021-04-08",
+    "daily_riders_affected": 23000,
+    "status_note": "Switchyard congestion and deferred renewal; operational risk high.",
+    "work_orders": [
+      { "date": "2018-03-14", "action": "Sanding and basic maintenance", "closed": true },
+      { "date": "2021-04-08", "action": "Major components flagged for replacement; funding pending", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Savin Hill Relief", "station": "Savin Hill", "daily_riders": 5400 },
+      { "name": "Fields Corner Junction", "station": "Fields Corner", "daily_riders": 6100 }
+    ]
+  },
+  {
+    "id": "comp-047",
+    "name": "Kenmore Station Platform B",
+    "type": "Station Platform",
+    "line": "Green",
+    "station": "Kenmore",
+    "lat": 42.348877,
+    "lon": -71.095141,
+    "install_year": 1976,
+    "risk_level": "medium",
+    "last_action_date": "2024-11-12",
+    "daily_riders_affected": 41200,
+    "status_note": "Tile wear and drainage addressed during last window.",
+    "work_orders": [
+      { "date": "2024-11-12", "action": "Drainage improvement completed", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-048",
+    "name": "Wollaston Signal Controller",
+    "type": "Signal Controller",
+    "line": "Red",
+    "station": "Wollaston",
+    "lat": 42.266433,
+    "lon": -71.020172,
+    "install_year": 1995,
+    "risk_level": "low",
+    "last_action_date": "2025-08-20",
+    "daily_riders_affected": 3800,
+    "status_note": "Remotely monitored; spare module onsite.",
+    "work_orders": [
+      { "date": "2025-08-20", "action": "Module swap and test", "closed": true }
+    ],
+    "downstream_components": []
+  },
+  {
+    "id": "comp-049",
+    "name": "Hynes Convention Center Switch",
+    "type": "Track Switch",
+    "line": "Green",
+    "station": "Hynes Convention Center",
+    "lat": 42.347062,
+    "lon": -71.076994,
+    "install_year": 1988,
+    "risk_level": "high",
+    "last_action_date": "2023-07-06",
+    "daily_riders_affected": 14100,
+    "status_note": "Switch jams during convention surge; temporary shims applied.",
+    "work_orders": [
+      { "date": "2020-01-20", "action": "Actuator overhaul", "closed": true },
+      { "date": "2023-07-06", "action": "Repeat jams; replacement deferred", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Copley Signal Hub", "station": "Copley", "daily_riders": 10200 }
+    ]
+  },
+  {
+    "id": "comp-050",
+    "name": "Massachusetts Avenue Power Vault",
+    "type": "Power Substation",
+    "line": "Orange",
+    "station": "Massachusetts Avenue",
+    "lat": 42.345573,
+    "lon": -71.083846,
+    "install_year": 1969,
+    "risk_level": "critical",
+    "last_action_date": "2022-10-30",
+    "daily_riders_affected": 15000,
+    "status_note": "Vault corrosion threatening feeder reliability.",
+    "work_orders": [
+      { "date": "2020-05-19", "action": "Corrosion mitigation attempted", "closed": true },
+      { "date": "2022-10-30", "action": "Feeder replacement postponed for funding", "closed": false }
+    ],
+    "downstream_components": [
+      { "name": "Back Bay Feeder", "station": "Back Bay", "daily_riders": 48000 }
+    ]
+  }
+]
